@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: Demo Security
+
+  datasource:
+    url: datasource_url
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30_000
+      max-lifetime: 1_800_000
+      connection-timeout: 30_000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  user_email: user.gmail.com
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "username"
+    password: "password"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security.oauth2.client:
+    registration:
+      google:
+        client-id: client_id
+        client-secret: secret_id
+        scope:
+          - openid
+          - profile
+          - email
+        redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        client-name: Google
+      facebook:
+        client-id: YOUR_FACEBOOK_CLIENT_ID
+        client-secret: YOUR_FACEBOOK_CLIENT_SECRET
+        scope:
+          - public_profile
+          - email
+        redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        client-name: Facebook
+    provider:
+      google:
+        issuer-uri: https://accounts.google.com
+      facebook:
+        authorization-uri: https://www.facebook.com/v20.0/dialog/oauth
+        token-uri: https://graph.facebook.com/v20.0/oauth/access_token
+        user-name-attribute: id
+
+
+
+jwt:
+  secretKey: StU5nqEkagcQERCPMnqqskgapkOycgTzigf9OK1e9n2
+  expiration: 604_800_000  # 7 days
+  refreshTokenExpiration: 86_400_000 #1 day
